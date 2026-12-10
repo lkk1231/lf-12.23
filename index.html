@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="一封会动、会放烟花、还可以吹蜡烛的生日信。"
+    />
+    <meta name="theme-color" content="#f3e9db" />
+    <meta name="color-scheme" content="light" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' data:; img-src 'self' data:; media-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>生日快乐</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css?v=20261210-10" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <script src="config.js?v=20261210-10" defer></script>
+    <script src="app.js?v=20261210-10" defer></script>
+  </head>
+  <body>
+    <div
+      class="site-background"
+      aria-hidden="true"
+      style="position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none"
+    >
+      <img
+        src="assets/background-center.jpg"
+        alt=""
+        style="width: 100%; height: 100%; object-fit: cover; object-position: center"
+      />
+    </div>
+    <a class="skip-link" href="#main">跳到生日祝福</a>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <div class="paper-noise" aria-hidden="true"></div>
+
+    <button
+      class="music-toggle"
+      id="musicToggle"
+      type="button"
+      aria-label="播放背景音乐"
+      aria-pressed="false"
+    >
+      <span class="music-bars" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+      <span class="music-label">音乐</span>
+    </button>
+    <audio id="bgmAudio" loop playsinline preload="metadata"></audio>
+
+    <section class="welcome" id="welcome" aria-labelledby="welcomeTitle">
+      <div class="welcome-orbit orbit-one" aria-hidden="true">HAPPY</div>
+      <div class="welcome-orbit orbit-two" aria-hidden="true">BIRTHDAY</div>
+
+      <div class="envelope-scene" aria-hidden="true">
+        <div class="sun-stamp">A<br />LITTLE<br />WISH</div>
+        <div class="envelope">
+          <div class="envelope-back"></div>
+          <div class="letter-peek">
+            <span>TO</span>
+            <strong data-field="name">小寿星</strong>
+            <svg class="cat-mark" viewBox="0 0 36 36" aria-hidden="true">
+              <path d="M5 15V6l7 4a15 15 0 0 1 12 0l7-4v9a14 14 0 1 1-26 0Z" />
+              <circle cx="13" cy="17" r="1.4" />
+              <circle cx="23" cy="17" r="1.4" />
+              <path d="M16 22c1.2 1.2 2.8 1.2 4 0M18 20v2" />
+            </svg>
+          </div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <div class="seal">岁<br />岁<br />欢<br />喜</div>
+        </div>
+        <div class="hand-note">请查收，只给你的那份。</div>
+        <svg class="drawn-heart" viewBox="0 0 100 90">
+          <path
+            d="M50 79C19 59 7 43 10 25c4-23 33-28 40-6 7-22 36-17 40 6 3 18-9 34-40 54Z"
+          />
+        </svg>
+      </div>
+
+      <div class="welcome-copy">
+        <p class="kicker">A LITTLE SOMETHING FOR YOU</p>
+        <h1 id="welcomeTitle">
+          给 <span class="marker" data-field="name">小寿星</span><br />
+          的一封生日信
+        </h1>
+        <p class="welcome-note">
+          有些祝福适合藏在信里，有些开心值得亲手打开。今天这一页，只写给你。
+        </p>
+        <button class="primary-button open-button" id="openGift" type="button">
+          <span>亲自拆开</span>
+          <span class="button-arrow" aria-hidden="true">↗</span>
+        </button>
+        <p class="welcome-hint">
+          <span class="tiny-star" aria-hidden="true">✦</span>
+          建议打开声音，体验会更完整
+        </p>
+      </div>
+    </section>
+
+    <main id="main" class="experience" aria-hidden="true" tabindex="-1">
+      <header class="hero" aria-labelledby="heroTitle">
+        <div class="hero-word" aria-hidden="true">BIRTHDAY</div>
+        <div class="scribble star-one" aria-hidden="true">✦</div>
+        <div class="scribble star-two" aria-hidden="true">✧</div>
+        <div class="scribble squiggle" aria-hidden="true">
+          <svg viewBox="0 0 160 40">
+            <path d="M3 26c22-23 43 15 67-4 21-17 32-8 43 1 15 12 27 8 43-11" />
+          </svg>
+        </div>
+
+        <div class="hero-inner">
+          <p class="date-pill">
+            <span data-field="date">TODAY</span>
+            <span aria-hidden="true">·</span>
+            <span>HAPPY BIRTHDAY</span>
+          </p>
+          <h1 id="heroTitle">
+            <span class="hero-small">HAPPY BIRTHDAY</span>
+            <span class="hero-name" data-field="name">小寿星</span>
+            <span class="hero-line">今天，世界为你发光。</span>
+          </h1>
+          <p class="hero-message" data-field="heroMessage">
+            愿你新的一岁，眼里有光，手里有糖，心里有底气。
+          </p>
+          <div class="hero-chips" aria-label="今日关键词">
+            <span>自在</span>
+            <span>被爱</span>
+            <span>闪闪发亮</span>
+          </div>
+        </div>
+
+        <a class="scroll-cue" href="#wishes">
+          <span>往下收到祝福</span>
+          <span class="scroll-line" aria-hidden="true"></span>
+        </a>
+      </header>
+
+      <section class="wishes section-shell" id="wishes" aria-labelledby="wishesTitle">
+        <div class="section-index reveal">
+          <span>NO. 01</span>
+          <span>WISHES FOR YOU</span>
+        </div>
+        <div class="section-heading reveal">
+          <h2 id="wishesTitle">先把今天<br />调成<em>喜欢的颜色</em></h2>
+          <p>
+            不用成为谁期待的样子。新的一岁，继续做那个生动、真实、偶尔任性但永远可爱的你。
+          </p>
+        </div>
+        <div class="wish-grid" id="wishGrid"></div>
+      </section>
+
+      <section class="cake-section" id="cakeSection" aria-labelledby="cakeTitle">
+        <div class="cake-copy reveal">
+          <div class="section-index">
+            <span>NO. 02</span>
+            <span>MAKE A WISH</span>
+          </div>
+          <h2 id="cakeTitle">许个愿吧，<br /><em>我替你保密。</em></h2>
+          <p>
+            轻点烛火，或者一口气把它吹灭。愿望不说出来，也会被认真听见。
+          </p>
+          <p class="candle-status" id="candleStatus" aria-live="polite">
+            还有 <strong>1</strong> 簇烛火亮着
+          </p>
+          <div class="cake-actions">
+            <button class="primary-button" id="blowCandles" type="button">
+              一口气吹灭
+            </button>
+            <button class="text-button" id="resetCandles" type="button" hidden>
+              再许一次愿
+            </button>
+          </div>
+        </div>
+
+        <div class="cake-stage reveal" aria-label="一座可以吹蜡烛的生日蛋糕">
+          <div class="cake-halo" aria-hidden="true"></div>
+          <div class="cake-sparkles" aria-hidden="true">
+            <span>✦</span><span>✧</span><span>✦</span>
+          </div>
+          <div class="cake cake-vintage" id="cake">
+            <svg
+              class="cake-illustration"
+              viewBox="0 0 640 620"
+              role="img"
+              aria-label="复古手绘奶油蛋糕，点缀四颗樱桃和一支蜡烛"
+            >
+              <defs>
+                <linearGradient id="cakeCream" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff9e9" />
+                  <stop offset=".72" stop-color="#f8edcf" />
+                  <stop offset="1" stop-color="#eed5a7" />
+                </linearGradient>
+                <linearGradient id="cakeCherry" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#df8b87" />
+                  <stop offset=".62" stop-color="#b95558" />
+                  <stop offset="1" stop-color="#963e47" />
+                </linearGradient>
+                <filter id="cakeShadow" x="-30%" y="-30%" width="160%" height="180%">
+                  <feGaussianBlur stdDeviation="10" />
+                </filter>
+              </defs>
+
+              <ellipse cx="320" cy="548" rx="246" ry="34" fill="#9e6e6c" opacity=".2" filter="url(#cakeShadow)" />
+
+              <g class="cake-board">
+                <polygon points="74,441 568,441 501,570 34,570" fill="#fffaf0" stroke="#bd7e72" stroke-width="2.5" />
+                <polygon points="91,456 551,456 489,552 51,552" fill="none" stroke="#d5a397" stroke-width="1.5" />
+                <path d="M83 501c95 19 356 21 470-20" fill="none" stroke="#e2bbb0" stroke-width="2" />
+              </g>
+
+              <g class="cake-body">
+                <path
+                  d="M126 257c0-34 388-34 388 0v150c0 56-388 56-388 0Z"
+                  fill="url(#cakeCream)"
+                  stroke="#c98972"
+                  stroke-width="2.5"
+                />
+                <ellipse cx="320" cy="257" rx="194" ry="56" fill="#fff8e6" stroke="#c98972" stroke-width="2.5" />
+                <path d="M132 375c45 25 331 25 376 0" fill="none" stroke="#deb67f" stroke-width="3" />
+                <path
+                  d="M137 399c25-20 45 18 68-2s42 19 66 0 43 19 67 0 43 18 67-1 43 18 67-2 41 17 64-2"
+                  fill="none"
+                  stroke="#e1b77f"
+                  stroke-linecap="round"
+                  stroke-width="4"
+                />
+                <path
+                  d="M137 429c20 17 39-11 57 4s39-11 57 4 39-11 57 4 39-11 57 4 39-11 57 4 38-11 56 4"
+                  fill="none"
+                  stroke="#e8c591"
+                  stroke-linecap="round"
+                  stroke-width="4"
+                />
+                <path d="M158 289c-23 20-21 49-9 67M482 289c23 20 21 49 9 67" fill="none" stroke="#e0af7d" stroke-width="3" />
+              </g>
+
+              <g class="cake-piping" fill="#fff9e9" stroke="#d6a274" stroke-width="2">
+                <ellipse cx="171" cy="245" rx="26" ry="14" />
+                <ellipse cx="216" cy="226" rx="29" ry="15" />
+                <ellipse cx="266" cy="215" rx="27" ry="14" />
+                <ellipse cx="374" cy="214" rx="27" ry="14" />
+                <ellipse cx="424" cy="226" rx="29" ry="15" />
+                <ellipse cx="470" cy="246" rx="26" ry="14" />
+              </g>
+
+              <g class="cake-scrollwork" fill="none" stroke="#d9a66e" stroke-width="3" stroke-linecap="round">
+                <path d="M147 337c24-26 53 26 78 0s52 26 78 0 52 26 78 0 52 26 78 0" />
+                <path d="M209 369c-15 8-15 22 0 27 16 6 24-10 13-19-8-6-20 0-18 10" />
+                <path d="M430 369c15 8 15 22 0 27-16 6-24-10-13-19 8-6 20 0 18 10" />
+              </g>
+
+              <text
+                x="272"
+                y="319"
+                fill="#a66561"
+                font-family="Brush Script MT, Segoe Script, cursive"
+                font-size="25"
+                font-style="italic"
+                transform="rotate(-4 300 312)"
+              >happy</text>
+
+              <g class="cake-cherries" stroke="#8c5a55" stroke-width="2">
+                <path d="M211 166c-11-30 0-53 14-70" fill="none" stroke="#869a74" stroke-width="3" />
+                <path d="M290 142c4-32 16-50 31-63" fill="none" stroke="#869a74" stroke-width="3" />
+                <path d="M370 142c-5-30-2-49-14-66" fill="none" stroke="#869a74" stroke-width="3" />
+                <path d="M445 178c16-26 28-41 43-54" fill="none" stroke="#869a74" stroke-width="3" />
+                <circle cx="202" cy="188" r="36" fill="url(#cakeCherry)" />
+                <circle cx="282" cy="161" r="33" fill="url(#cakeCherry)" />
+                <circle cx="372" cy="161" r="33" fill="url(#cakeCherry)" />
+                <circle cx="447" cy="194" r="35" fill="url(#cakeCherry)" />
+                <g fill="#fff8ed" stroke="none" opacity=".58">
+                  <ellipse cx="191" cy="176" rx="8" ry="5" transform="rotate(-28 191 176)" />
+                  <ellipse cx="273" cy="151" rx="7" ry="4" transform="rotate(-28 273 151)" />
+                  <ellipse cx="363" cy="151" rx="7" ry="4" transform="rotate(-28 363 151)" />
+                  <ellipse cx="436" cy="182" rx="8" ry="5" transform="rotate(-28 436 182)" />
+                </g>
+              </g>
+
+              <g class="cake-candle-base" stroke="#b88964" stroke-width="2">
+                <rect x="308" y="160" width="24" height="99" rx="3" fill="#fff7df" />
+                <path d="M310 170h20M308 186h24M308 202h24M308 218h24M308 234h24" stroke="#e5b35d" stroke-width="6" opacity=".8" />
+                <ellipse cx="320" cy="259" rx="25" ry="7" fill="#f4dfb9" />
+              </g>
+
+              <g fill="none" stroke="#d9958d" stroke-linecap="round">
+                <path d="M237 91l11-22M256 79l4-21M395 93l-8-23M420 100l13-20" stroke-width="2" />
+                <path d="M178 107l-7 16M462 107l9 15M112 194l-10 9M521 208l12 8" stroke="#e0aa98" stroke-width="2" />
+              </g>
+              <g fill="#f2c76c">
+                <circle cx="215" cy="88" r="3" />
+                <circle cx="449" cy="92" r="3" />
+                <circle cx="101" cy="219" r="3" />
+                <circle cx="536" cy="231" r="3" />
+              </g>
+            </svg>
+
+            <div class="candles">
+              <button class="flame-button" type="button" aria-label="吹灭蜡烛" aria-pressed="false">
+                <span class="candle"></span><span class="flame"></span>
+              </button>
+            </div>
+          </div>
+          <p class="cake-caption">made with a little sugar &amp; a lot of love</p>
+        </div>
+      </section>
+
+      <section class="fortune-section" id="fortuneSection" aria-labelledby="fortuneTitle">
+        <div class="fortune-copy reveal">
+          <div class="section-index">
+            <span>NO. 03</span>
+            <span>LUCKY DRAW</span>
+          </div>
+          <h2 id="fortuneTitle">再送你一支<br /><em>今日上上签</em></h2>
+          <p>如果此刻正需要一点好运，就点开它。今天的答案，大概率是“会越来越好”。</p>
+        </div>
+
+        <div class="fortune-machine reveal">
+          <div class="poster-tape tape-left" aria-hidden="true"></div>
+          <div class="poster-tape tape-right" aria-hidden="true"></div>
+          <p class="poster-label">LUCKY NOTE · BIRTHDAY EDITION</p>
+          <div class="fortune-card" id="fortuneCard" aria-live="polite">
+            <span class="fortune-star" aria-hidden="true">✶</span>
+            <p class="fortune-number">FORTUNE NO. <span id="fortuneNumber">01</span></p>
+            <p class="fortune-text" id="fortuneText">轻点下方，抽取今天的好运。</p>
+            <span class="fortune-seal" aria-hidden="true">吉</span>
+          </div>
+          <button class="fortune-button" id="drawFortune" type="button">
+            抽一支今日签
+          </button>
+          <p class="poster-footnote">好运会绕一圈，再回到你身边。</p>
+        </div>
+      </section>
+
+      <section class="letter-section" id="letterSection" aria-labelledby="letterTitle">
+        <div class="letter-intro reveal">
+          <div class="section-index light-index">
+            <span>NO. 04</span>
+            <span>ONE LAST LETTER</span>
+          </div>
+          <h2 id="letterTitle">还有一封信，<br />想慢慢念给你听。</h2>
+          <p>前面是热闹，这里留给一些认真又柔软的话。</p>
+          <button class="paper-button" id="openLetter" type="button">
+            <span>打开这封信</span>
+            <svg class="cat-mark" viewBox="0 0 36 36" aria-hidden="true">
+              <path d="M5 15V6l7 4a15 15 0 0 1 12 0l7-4v9a14 14 0 1 1-26 0Z" />
+              <circle cx="13" cy="17" r="1.4" />
+              <circle cx="23" cy="17" r="1.4" />
+              <path d="M16 22c1.2 1.2 2.8 1.2 4 0M18 20v2" />
+            </svg>
+          </button>
+        </div>
+
+        <button
+          class="letter-cover reveal"
+          id="letterCover"
+          type="button"
+          aria-label="打开生日信件"
+        >
+          <span class="letter-stamp">FOR<br />YOU</span>
+          <span class="letter-cover-lines" aria-hidden="true"></span>
+          <span class="letter-cover-to">
+            TO<br />
+            <strong data-field="name">小寿星</strong>
+          </span>
+          <span class="letter-cover-seal" aria-hidden="true">
+            <svg class="cat-mark" viewBox="0 0 36 36">
+              <path d="M5 15V6l7 4a15 15 0 0 1 12 0l7-4v9a14 14 0 1 1-26 0Z" />
+              <circle cx="13" cy="17" r="1.4" />
+              <circle cx="23" cy="17" r="1.4" />
+              <path d="M16 22c1.2 1.2 2.8 1.2 4 0M18 20v2" />
+            </svg>
+          </span>
+        </button>
+      </section>
+
+      <footer class="ending" id="ending">
+        <p class="ending-kicker">ONE MORE THING</p>
+        <h2>
+          新的一岁，<br />
+          <span data-field="name">小寿星</span>要更快乐。
+        </h2>
+        <p class="ending-copy" data-field="endingMessage">
+          愿这一年，仍有人陪你看日落，也有勇气独自追星光。
+        </p>
+        <button class="confetti-button" id="celebrateAgain" type="button">
+          <span>再放一次烟花</span>
+          <span aria-hidden="true">✦</span>
+        </button>
+        <p class="signature">— <span data-field="from">皮蛋</span></p>
+        <p class="site-name">
+          A LITTLE WORLD FOR <span data-field="name">小寿星</span>
+          <span class="site-date" data-field="date">TODAY</span>
+        </p>
+      </footer>
+    </main>
+
+    <dialog class="letter-dialog" id="letterDialog" aria-labelledby="dialogTitle">
+      <div class="dialog-paper">
+        <button class="dialog-close" id="closeLetter" type="button" aria-label="关闭信件">
+          ×
+        </button>
+        <p class="dialog-kicker">A LETTER FOR <span data-field="name">小寿星</span></p>
+        <h2 id="dialogTitle">
+          <span data-field="letterTitle">生日快乐，也天天快乐。</span>
+        </h2>
+        <div class="dialog-letter" id="letterBody"></div>
+        <p class="dialog-ending">生日快乐，永远自在。</p>
+        <p class="dialog-signature">— <span data-field="from">皮蛋</span></p>
+        <div class="dialog-doodle" aria-hidden="true">☺</div>
+      </div>
+    </dialog>
+  </body>
+</html>
