@@ -11,6 +11,26 @@
     letterTitle: "生日快乐，也天天快乐。",
     wishes: [],
     fortunes: ["今天会遇见一件让你嘴角上扬的小事。"],
+    gifts: [
+      {
+        id: "gift-01",
+        title: "神秘礼物 · 一号",
+        text: "凭下面的兑换暗号向皮蛋领取第一份生日惊喜。",
+        code: "GIFT 01"
+      },
+      {
+        id: "gift-02",
+        title: "神秘礼物 · 二号",
+        text: "凭下面的兑换暗号向皮蛋领取第二份生日惊喜。",
+        code: "GIFT 02"
+      },
+      {
+        id: "gift-03",
+        title: "神秘礼物 · 三号",
+        text: "凭下面的兑换暗号向皮蛋领取第三份生日惊喜。",
+        code: "GIFT 03"
+      }
+    ],
     letter: ["生日快乐！"]
   };
 
@@ -330,6 +350,152 @@
       drawFortune.disabled = false;
     }, 650);
   });
+
+  // Birthday gift draw: one choice per browser, kept locally after the draw.
+  const giftCards = document.querySelector("#giftCards");
+  const giftBooth = document.querySelector("#giftBooth");
+  const giftResult = document.querySelector("#giftResult");
+  const giftResultTitle = document.querySelector("#giftResultTitle");
+  const giftResultText = document.querySelector("#giftResultText");
+  const giftResultCode = document.querySelector("#giftResultCode");
+  const giftStatus = document.querySelector("#giftStatus");
+  const drawGift = document.querySelector("#drawGift");
+  const gifts =
+    Array.isArray(config.gifts) && config.gifts.length ? config.gifts : defaults.gifts;
+  const giftStorageKey = `birthday-gift-draw-${dateInfo.slug}-${gifts
+    .map((gift, index) => gift.id || index)
+    .join("-")}`;
+  let giftIsDrawing = false;
+
+  if (params.get("resetGift") === "1") {
+    try {
+      window.localStorage.removeItem(giftStorageKey);
+    } catch {
+      // Storage can be unavailable in strict private-browsing modes.
+    }
+  }
+
+  gifts.forEach((gift, index) => {
+    const card = document.createElement("div");
+    card.className = "gift-pick-card";
+    card.dataset.giftIndex = String(index);
+    card.style.setProperty("--gift-index", index);
+    card.setAttribute("aria-hidden", "true");
+
+    const number = document.createElement("span");
+    number.className = "gift-card-number";
+    number.textContent = String(index + 1).padStart(2, "0");
+
+    const box = document.createElement("span");
+    box.className = "gift-card-box";
+    box.append(document.createElement("i"));
+
+    const question = document.createElement("span");
+    question.className = "gift-card-question";
+    question.textContent = "?";
+
+    card.append(number, box, question);
+    giftCards.append(card);
+  });
+
+  const giftCardNodes = [...giftCards.querySelectorAll(".gift-pick-card")];
+
+  function getStoredGiftIndex() {
+    try {
+      const saved = JSON.parse(
+        window.localStorage.getItem(giftStorageKey) || "null"
+      );
+      return Number.isInteger(saved?.index) && gifts[saved.index]
+        ? saved.index
+        : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveGiftIndex(index) {
+    try {
+      window.localStorage.setItem(
+        giftStorageKey,
+        JSON.stringify({ index, giftId: gifts[index].id || String(index) })
+      );
+    } catch {
+      // The draw still works for the current page when storage is blocked.
+    }
+  }
+
+  function chooseGiftIndex() {
+    if (gifts.length === 1) return 0;
+    if (window.crypto?.getRandomValues) {
+      const value = new Uint32Array(1);
+      window.crypto.getRandomValues(value);
+      return value[0] % gifts.length;
+    }
+    return Math.floor(Math.random() * gifts.length);
+  }
+
+  function showGiftResult(index, animate = true) {
+    const gift = gifts[index];
+    giftCardNodes.forEach((card, cardIndex) => {
+      card.classList.toggle("is-picked", cardIndex === index);
+      card.classList.toggle("is-missed", cardIndex !== index);
+    });
+
+    giftResultTitle.textContent = gift.title || `生日礼物 ${index + 1}`;
+    giftResultText.textContent =
+      gift.text || "这份礼物已经为你留好，记得找皮蛋兑换。";
+    giftResultCode.textContent = gift.code || `GIFT ${String(index + 1).padStart(2, "0")}`;
+    giftResult.hidden = false;
+    drawGift.hidden = true;
+    giftStatus.textContent = "抽到啦！这份礼物已经为你留好。";
+
+    if (animate) {
+      giftResult.classList.remove("is-revealed");
+      void giftResult.offsetWidth;
+      giftResult.classList.add("is-revealed");
+    }
+  }
+
+  drawGift.addEventListener("click", () => {
+    const savedGift = getStoredGiftIndex();
+    if (giftIsDrawing || savedGift !== null) {
+      if (savedGift !== null) showGiftResult(savedGift, false);
+      return;
+    }
+
+    giftIsDrawing = true;
+    drawGift.disabled = true;
+    giftResult.hidden = true;
+    giftCardNodes.forEach((card) => {
+      card.classList.remove("is-picked", "is-missed");
+    });
+    giftCards.classList.add("is-shuffling");
+    giftStatus.textContent = "正在把好运摇出来…";
+    tapFeedback([15, 30, 15]);
+
+    const pickedIndex = chooseGiftIndex();
+    const drawDelay = reducedMotion.matches ? 180 : 1500;
+
+    window.setTimeout(() => {
+      giftCards.classList.remove("is-shuffling");
+      saveGiftIndex(pickedIndex);
+      showGiftResult(pickedIndex, true);
+      giftIsDrawing = false;
+      tapFeedback([20, 30, 20, 30, 60]);
+
+      const boothRect = giftBooth.getBoundingClientRect();
+      burst(
+        boothRect.left + boothRect.width * 0.5,
+        Math.max(110, boothRect.top + boothRect.height * 0.34),
+        105
+      );
+    }, drawDelay);
+  });
+
+  const storedGift = getStoredGiftIndex();
+  if (storedGift !== null) {
+    showGiftResult(storedGift, false);
+  }
 
   // Letter dialog.
   const letterDialog = document.querySelector("#letterDialog");

@@ -20,12 +20,12 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="styles.css?v=20261210-10" />
+    <link rel="stylesheet" href="styles.css?v=20261218-11" />
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <script src="config.js?v=20261210-10" defer></script>
-    <script src="app.js?v=20261210-10" defer></script>
+    <script src="config.js?v=20261218-11" defer></script>
+    <script src="app.js?v=20261218-11" defer></script>
   </head>
   <body>
     <div
@@ -341,10 +341,61 @@
         </div>
       </section>
 
+      <section class="gift-section" id="giftSection" aria-labelledby="giftTitle">
+        <div class="gift-copy reveal">
+          <div class="section-index">
+            <span>NO. 04</span>
+            <span>BIRTHDAY GIFT DRAW</span>
+          </div>
+          <h2 id="giftTitle">手气怎么样？<br /><em>抽份生日礼物。</em></h2>
+          <p>
+            三份礼物已经悄悄藏好，只能选一位幸运的主角。抽中后记得保留兑换暗号，
+            凭暗号找皮蛋领取。
+          </p>
+          <p class="gift-single-note">
+            <span aria-hidden="true">✦</span>
+            每个人只抽一次，把属于你的那份好运留好。
+          </p>
+        </div>
+
+        <div class="gift-booth reveal" id="giftBooth">
+          <div class="poster-tape gift-tape-left" aria-hidden="true"></div>
+          <div class="poster-tape gift-tape-right" aria-hidden="true"></div>
+          <div class="gift-booth-head">
+            <span>BIRTHDAY GIFT DRAW</span>
+            <span>3 LUCKY PICKS</span>
+          </div>
+
+          <div class="gift-cards" id="giftCards" aria-label="三份待抽取的生日礼物"></div>
+
+          <div class="gift-result" id="giftResult" aria-live="polite" hidden>
+            <p class="gift-result-kicker">YOU GOT IT!</p>
+            <div class="gift-result-icon" aria-hidden="true">
+              <span class="gift-result-lid"></span>
+              <span class="gift-result-bow"></span>
+            </div>
+            <h3 id="giftResultTitle"></h3>
+            <p id="giftResultText"></p>
+            <div class="gift-result-code">
+              <span>兑换暗号</span>
+              <strong id="giftResultCode"></strong>
+            </div>
+          </div>
+
+          <button class="gift-draw-button" id="drawGift" type="button">
+            <span>抽取生日礼物</span>
+            <span aria-hidden="true">✦</span>
+          </button>
+          <p class="gift-draw-status" id="giftStatus" aria-live="polite">
+            三份礼物已经藏好，点一下试试手气。
+          </p>
+        </div>
+      </section>
+
       <section class="letter-section" id="letterSection" aria-labelledby="letterTitle">
         <div class="letter-intro reveal">
           <div class="section-index light-index">
-            <span>NO. 04</span>
+            <span>NO. 05</span>
             <span>ONE LAST LETTER</span>
           </div>
           <h2 id="letterTitle">还有一封信，<br />想慢慢念给你听。</h2>
